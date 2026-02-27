@@ -1,0 +1,56 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T10:16:20.780Z",
+  "summary": "Most requirements are implemented. REQ-102 through REQ-109 are largely addressed in the diff. However, REQ-106 has a gap: the useListProducts hook in useQueries.ts is not clearly shown to accumulate results for Load More. REQ-108's Collection.tsx appears to use direct actor calls rather than the hook from REQ-106. REQ-107's 15-second timeout is implemented in AdminProductsSection.tsx. Overall coverage is high with minor concerns.",
+  "missing_requirements": [
+    {
+      "id": "REQ-106",
+      "requirement": "Update frontend/src/hooks/useQueries.ts so the useListProducts hook exclusively calls the paginated listProducts(offset, limit) endpoint, accepts an offset parameter, returns { products, total }, and supports the Load More append pattern with successive calls accumulating results.",
+      "reason": "The frontend-file-summaries.txt entry for Collection.tsx explicitly states it uses direct imperative actor.listProducts calls rather than the hook from useQueries.ts, suggesting the hook's Load More accumulation pattern may not be implemented as required.",
+      "evidence": [
+        "frontend-file-summaries.txt",
+        "frontend/src/pages/Collection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-108",
+      "requirement": "Update frontend/src/pages/Collection.tsx to use the paginated hook from REQ-106 exclusively.",
+      "reason": "The file summary for Collection.tsx states it uses direct imperative actor.listProducts calls rather than the useListProducts hook from useQueries.ts, which contradicts the requirement to use the hook from REQ-106 exclusively.",
+      "evidence": [
+        "frontend-file-summaries.txt",
+        "frontend/src/pages/Collection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A backend/migration.mo module was added that defines OldProduct and NewProduct types and a migration function to convert existing products from imageUrls array to imageUrl Text.",
+      "reason": "The build request does not mention creating a separate migration module file. REQ-103 only asks to update the Product type and handle missing fields gracefully with a default empty string, not to create a dedicated migration.mo file.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "A BulkProductImport.tsx component was added or modified with a large set of pre-configured products using asset image URLs for bulk seeding.",
+      "reason": "The build request does not request a bulk product import feature or any pre-configured product data seeding component.",
+      "evidence": [
+        "frontend/src/components/BulkProductImport.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/AdminCategoriesSection.tsx",
+    "frontend/src/components/AdminProductsSection.tsx",
+    "frontend/src/components/BulkProductImport.tsx",
+    "frontend/src/components/ImageGallery.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductForm.tsx",
+    "frontend/src/pages/ProductDetail.tsx",
+    "project_state.json"
+  ]
+}

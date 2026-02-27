@@ -1,0 +1,47 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-frontend-src-components-adminproductssection-tsx-to-use-the-paginated-listproducts-offset-limit-hook-from-req-106-on-initial-mount-fetch-10-products-offset-0-limit-10-maintain-a-local-products-array-and-offset-counter-in-component-state-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-offset-currentcount-limit-10-and-appends-them-hide-the-load-more-button-when-currentcount-total-if-the-backend-call-fails-or-does-not-respond-within-15-seconds-show-a-graceful-error-state-with-could-not-load-products-please-try-again-and-a-retry-button-eliminate-every-unbounded-listproducts-call-from-this-component",
+      "featureTitle": "Update `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` hook from REQ-106. On initial mount, fetch 10 products (`offset=0, limit=10`). Maintain a local `products` array and `offset` counter in component state. Show a 'Load More' button below the product list that fetches the next 10 (`offset=currentCount, limit=10`) and appends them. Hide the 'Load More' button when `currentCount >= total`. If the backend call fails or does not respond within 15 seconds, show a graceful error state with 'Could not load products. Please try again.' and a Retry button. Eliminate every unbounded `listProducts()` call from this component.",
+      "files": [
+        "frontend/src/components/AdminProductsSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-107"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-src-components-productcard-tsx-frontend-src-components-imagegallery-tsx-and-frontend-src-pages-productdetail-tsx-to-render-product-images-using-the-imageurl-text-string-field-directly-as-an-img-src-product-imageurl-rather-than-converting-raw-byte-arrays-to-object-urls-this-aligns-with-the-updated-backend-product-type-that-stores-external-url-references-instead-of-binary-blobs",
+      "featureTitle": "Update `frontend/src/components/ProductCard.tsx`, `frontend/src/components/ImageGallery.tsx`, and `frontend/src/pages/ProductDetail.tsx` to render product images using the `imageUrl: Text` string field directly as an `<img src={product.imageUrl}>` rather than converting raw byte arrays to object URLs. This aligns with the updated backend `Product` type that stores external URL references instead of binary blobs.",
+      "files": [
+        "frontend/src/components/ImageGallery.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductDetail.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-109"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

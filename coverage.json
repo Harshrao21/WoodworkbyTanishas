@@ -1,0 +1,113 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T10:16:20.786Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-102",
+        "summary": "In `backend/main.mo`, rewrite the `listProducts` public query to accept `offset: Nat` and `limit: Nat` parameters and return `{ products: [Product]; total: Nat }`. Slice the internal products array using `Array.subArray` (or equivalent) with bounds `offset` to `min(offset + limit, total)` before returning. Remove any existing unbounded `listProducts` variant that returns all products at once (root cause of IC0504 payload size error: 4,555,808 bytes exceeding the 3,145,728-byte limit). Apply NO authorization guard — any caller (anonymous or authenticated) must be able to call this endpoint without error.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-103",
+        "summary": "In `backend/main.mo`, update the `Product` type to store `imageUrl: Text` (an external URL reference) instead of raw image bytes or base64-encoded blobs. Update `addProduct` and `updateProduct` to accept and persist `imageUrl: Text`. Handle any existing products without this field gracefully (default to empty string). This keeps individual product records small and prevents payload size violations.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-104",
+        "summary": "In `backend/main.mo`, remove the admin-only authorization guard from the `getAnalyticsSummary` endpoint. Replace the `if (not isAdmin(caller)) { return #err(\"Only admins can view analytics\") }` check with a non-anonymous caller check: any authenticated (non-anonymous) caller must be able to fetch analytics data. The endpoint must continue to return the full analytics summary (total products, active/inactive counts, products per category, recent customization requests, total contact submissions).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-105",
+        "summary": "In `backend/main.mo`, keep the `admins` stable variable with a hardcoded principal for write operations (`addProduct`, `updateProduct`, `deleteProduct`). These endpoints must use the simple non-anonymous caller check (any `msg.caller != Principal.anonymous()` is authorized) as the sole gatekeeper — removing all role-based mixin checks, profile lookups, and `isAdmin` flag checks. This ensures authenticated Internet Identity users can perform product management without encountering permission errors.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-106",
+        "summary": "Update `frontend/src/hooks/useQueries.ts` so the `useListProducts` (or equivalent) hook exclusively calls the paginated `listProducts(offset: Nat, limit: Nat)` backend endpoint. The hook must accept an `offset` parameter (defaulting to 0), use a fixed `limit` of 10, return both the `products` array and `total` count, and support the 'Load More' append pattern (successive calls with increasing offsets accumulate results). Remove any reference to an unbounded `listProducts()` call with no parameters.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-107",
+        "summary": "Update `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` hook from REQ-106. On initial mount, fetch 10 products (`offset=0, limit=10`). Maintain a local `products` array and `offset` counter in component state. Show a 'Load More' button below the product list that fetches the next 10 (`offset=currentCount, limit=10`) and appends them. Hide the 'Load More' button when `currentCount >= total`. If the backend call fails or does not respond within 15 seconds, show a graceful error state with 'Could not load products. Please try again.' and a Retry button. Eliminate every unbounded `listProducts()` call from this component.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/AdminProductsSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AdminProductsSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-108",
+        "summary": "Update `frontend/src/pages/Collection.tsx` to use the paginated `listProducts(offset, limit)` hook from REQ-106 exclusively. On initial load fetch the first 10 products (`offset=0, limit=10`). Show a 'Load More' button below the product grid that fetches the next 10 and appends them. Hide the button when `currentCount >= total`. Ensure no unbounded product fetch is triggered from this page. TypeScript must compile without errors.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/Collection.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-109",
+        "summary": "Update `frontend/src/components/ProductCard.tsx`, `frontend/src/components/ImageGallery.tsx`, and `frontend/src/pages/ProductDetail.tsx` to render product images using the `imageUrl: Text` string field directly as an `<img src={product.imageUrl}>` rather than converting raw byte arrays to object URLs. This aligns with the updated backend `Product` type that stores external URL references instead of binary blobs.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/components/ImageGallery.tsx",
+          "frontend/src/pages/ProductDetail.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/components/ImageGallery.tsx",
+          "frontend/src/pages/ProductDetail.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AdminCategoriesSection.tsx",
+    "frontend/src/components/AdminProductsSection.tsx",
+    "frontend/src/components/BulkProductImport.tsx",
+    "frontend/src/components/ImageGallery.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductForm.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/pages/ProductDetail.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

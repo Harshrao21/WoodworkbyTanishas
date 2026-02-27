@@ -1,0 +1,93 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix frontend pagination and imageUrl rendering for WoodworkbyTanishas",
+  "requirements": [
+    {
+      "id": "REQ-106",
+      "summary": "Update useQueries.ts to call paginated listProducts(offset, limit) exclusively",
+      "acceptanceCriteria": [
+        "The hook accepts an `offset` parameter and returns `{ products, total }`",
+        "No unbounded `listProducts()` call exists in `useQueries.ts`",
+        "Successive calls with increasing offsets correctly accumulate results for the 'Load More' pattern",
+        "TypeScript compiles without type errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Replace any existing unbounded `listProducts()` hook with a paginated version `useListProducts` that accepts `offset: number` (default 0) and `limit: number` (default 10) parameters. The hook must call `actor.listProducts(BigInt(offset), BigInt(limit))` and return `{ products: Product[], total: number, isLoading: boolean, error: unknown }`. Convert the backend's bigint `total` to a JavaScript number for frontend consumption. Ensure the hook is backed by React Query with proper cache keys including offset and limit."
+        }
+      ]
+    },
+    {
+      "id": "REQ-107",
+      "summary": "Update AdminProductsSection.tsx to use paginated listing with Load More",
+      "acceptanceCriteria": [
+        "Initial load fetches exactly 10 products (`offset=0, limit=10`)",
+        "Load More button appends the next 10 products",
+        "Load More button is hidden when `currentCount >= total`",
+        "No unbounded `listProducts()` call exists in this component",
+        "15-second timeout triggers graceful error state with Retry button",
+        "TypeScript compiles without errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a custom React Query hook `useListProductsPaginated` that manages cumulative product loading. This hook should maintain local state for accumulated products and current offset, expose `loadMore()` and `reset()` functions, and return `{ products: Product[], total: number, hasMore: boolean, isLoading: boolean, error: unknown, loadMore: () => void, reset: () => void }`. Each `loadMore()` call fetches the next page and appends results. Include a 15-second timeout using `staleTime` or `gcTime` configuration, and expose error state for retry handling."
+        },
+        {
+          "path": "frontend/src/components/AdminProductsSection.tsx",
+          "operation": "modify",
+          "description": "Replace the existing product listing logic with the `useListProductsPaginated` hook from useQueries.ts. On mount, fetch the first 10 products automatically. Render a 'Load More' button below the product list that calls `loadMore()` when clicked. Hide the button when `hasMore` is false (currentCount >= total). If an error occurs or the 15-second timeout is hit, display 'Could not load products. Please try again.' with a Retry button that calls `reset()` followed by a fresh fetch. Remove all references to unbounded `listProducts()` calls. Ensure the add/edit/delete flows continue to work and invalidate the paginated query cache appropriately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-108",
+      "summary": "Update Collection.tsx to use paginated listing with Load More",
+      "acceptanceCriteria": [
+        "Initial load fetches exactly 10 products",
+        "Load More button appends the next 10 products and is hidden when all products are loaded",
+        "No unbounded `listProducts()` call exists in this component",
+        "TypeScript compiles without errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Collection.tsx",
+          "operation": "modify",
+          "description": "Replace the existing product listing logic with the `useListProductsPaginated` hook from useQueries.ts (created in REQ-107). On initial load, fetch the first 10 products. Render a 'Load More' button below the product grid that calls `loadMore()` when clicked. Hide the button when `hasMore` is false. Maintain compatibility with category filtering via URL search params by passing the category filter to the query. Remove all unbounded `listProducts()` or `getProducts()` calls. Ensure TypeScript compiles without errors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-109",
+      "summary": "Update ProductCard, ImageGallery, and ProductDetail to render images via imageUrl string",
+      "acceptanceCriteria": [
+        "`ProductCard` renders images via `imageUrl` string without byte-array conversion",
+        "`ImageGallery` renders images via `imageUrl` string without byte-array conversion",
+        "`ProductDetail` renders images via `imageUrl` string without byte-array conversion",
+        "No runtime errors occur when `imageUrl` is an empty string (show a placeholder instead)",
+        "TypeScript compiles without errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Replace the existing image rendering logic that converts ImageId byte arrays to object URLs with direct `<img src={product.imageUrl}>` rendering. If `product.imageUrl` is empty or undefined, display a placeholder image or a gray box with 'No Image' text. Remove any imports or utilities related to byte-array-to-URL conversion (e.g., URL.createObjectURL). Ensure TypeScript compiles without errors."
+        },
+        {
+          "path": "frontend/src/components/ImageGallery.tsx",
+          "operation": "modify",
+          "description": "Replace the existing image rendering logic that converts ImageId byte arrays to object URLs with direct `<img src={imageUrl}>` rendering for each gallery image. Update the component's props to accept an array of `imageUrl: string` values instead of ImageId byte arrays. If an `imageUrl` is empty, skip it or show a placeholder. Remove any byte-array conversion utilities. Ensure prev/next navigation and thumbnail clickability continue to work. Ensure TypeScript compiles without errors."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetail.tsx",
+          "operation": "modify",
+          "description": "Update the ProductDetail page to pass `product.imageUrl` (as a single-item array `[product.imageUrl]` or directly as a string) to the ImageGallery component, replacing any byte-array image handling. If the product has no `imageUrl` or it is empty, display a placeholder image or 'No Image Available' message. Remove any byte-array-to-URL conversion logic. Ensure the WhatsApp CTA and other product details continue to render correctly. Ensure TypeScript compiles without errors."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 47,
+  "summary": "Premium minimalist furniture website for WoodworkbyTanishas (Jodhpur, Rajasthan), featuring luxury design, inquiry-based product catalog with wood categories, WhatsApp integration. Authentication uses custom admin login (username: Harsh Rawal, password: Harsh@0808) and customer account registration. Admin panel loads immediately after login. Fixing: (1) dashboard getAnalyticsSummary admin guard removal, (2) IC0504 payload size error by enforcing paginated listProducts with imageUrl:Text instead of base64, (3) product type updated to store imageUrl externally, (4) array slicing with offset/limit, (5) admins stable variable for write operations.",
+  "architectural_notes": [
+    "Luxury minimalist design with neutral earthy palette (beige, warm white, walnut brown, matte black)",
+    "Mobile-first responsive design with smooth scrolling and premium animations",
+    "Inquiry-based model - no pricing displayed on products",
+    "WhatsApp integration for product inquiries with templated messages",
+    "SEO optimized structure with fast loading prioritized",
+    "Admin authentication fixed to properly recognize Internet Identity login and grant access to Add Product interface",
+    "Customization requests are sent directly to WhatsApp +91 9828288383 with pre-filled product details",
+    "Site owner requires super admin role with full CMS and product management permissions",
+    "Authentication system transitioning from Internet Identity to custom username/password: admin (Harsh Rawal / Harsh@0808) + customer registration with email/password",
+    "Product images stored as external URL references (imageUrl: Text) in the Product type — not inline base64 — to keep IC message payloads under the 3.14MB limit"
+  ],
+  "known_issues": [
+    "'Actor not available - please ensure you are logged in' error appears when saving products in admin panel — authenticated actor not properly initialized or passed to addProduct call",
+    "Version 20 deployment failed — fix and redeploy requested",
+    "Dashboard section shows error message instead of loading analytics data"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-home-page-with-full-width-hero-banner-tagline-crafting-timeless-wooden-elegance-category-showcase-section-displaying-all-four-wood-categories-featured-products-grid-about-preview-section-and-strong-cta-buttons",
+      "title": "Create Home page with full-width hero banner, tagline 'Crafting Timeless Wooden Elegance', category showcase section displaying all four wood categories, featured products grid, about preview section, and strong CTA buttons",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-collection-page-with-category-filtering-for-mango-wood-acacia-wood-line-range-and-customised-products-displaying-products-in-a-minimal-grid-layout-with-image-name-short-description-and-enquire-on-whatsapp-button-for-each-product-no-prices-displayed",
+      "title": "Create Collection page with category filtering for Mango Wood, Acacia Wood, Line Range, and Customised Products, displaying products in a minimal grid layout with image, name, short description, and 'Enquire on WhatsApp' button for each product (no prices displayed)",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-product-detail-page-with-large-image-gallery-product-description-wood-type-and-finish-information-and-prominent-whatsapp-enquiry-button-no-pricing-displayed",
+      "title": "Create Product Detail page with large image gallery, product description, wood type and finish information, and prominent WhatsApp enquiry button (no pricing displayed)",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-customize-page-with-premium-form-including-fields-name-phone-email-product-type-wood-type-dimensions-message-with-image-upload-option-for-reference-image-and-whatsapp-contact-button",
+      "title": "Create Customize page with premium form including fields: Name, Phone, Email, Product Type, Wood Type, Dimensions, Message, with image upload option for reference image and WhatsApp contact button",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-about-us-page-mentioning-establishment-in-2021-location-in-jodhpur-rajasthan-specialization-in-mango-wood-acacia-wood-and-custom-furniture-with-email-mahadevart60-gmail-com-displayed-using-premium-brand-storytelling-tone",
+      "title": "Create About Us page mentioning establishment in 2021, location in Jodhpur, Rajasthan, specialization in Mango Wood, Acacia Wood, and Custom Furniture, with email mahadevart60@gmail.com displayed, using premium brand storytelling tone",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-login-page-with-minimal-luxury-style-featuring-simple-email-and-password-login-using-internet-identity-integration",
+      "title": "Create Login page with minimal luxury style featuring simple email and password login using Internet Identity integration",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-contact-page-with-contact-form-email-mahadevart60-gmail-com-location-jodhpur-rajasthan-and-whatsapp-integration",
+      "title": "Create Contact page with contact form, email mahadevart60@gmail.com, location Jodhpur, Rajasthan, and WhatsApp integration",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-floating-whatsapp-button-on-all-pages-that-opens-whatsapp-with-pre-filled-message-format-hello-i-am-interested-in-product-name-from-woodworkbytanishas-please-share-details",
+      "title": "Implement floating WhatsApp button on all pages that opens WhatsApp with pre-filled message format: 'Hello, I am interested in [Product Name] from WoodworkbyTanishas. Please share details.'",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-panel-interface-for-authenticated-users-to-add-edit-and-remove-products-with-fields-for-name-description-wood-type-category-images-and-finish-info",
+      "title": "Create admin panel interface for authenticated users to add, edit, and remove products with fields for name, description, wood type, category, images, and finish info",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-luxury-elegant-minimalist-design-system-across-all-pages-with-neutral-earthy-color-palette-beige-warm-white-walnut-brown-matte-black-accents-large-typography-clean-spacing-soft-shadows-smooth-scrolling-and-subtle-premium-animations",
+      "title": "Apply luxury, elegant, minimalist design system across all pages with neutral earthy color palette (beige, warm white, walnut brown, matte black accents), large typography, clean spacing, soft shadows, smooth scrolling, and subtle premium animations",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-pages-are-fully-responsive-with-mobile-first-design-approach-optimized-for-all-screen-sizes",
+      "title": "Ensure all pages are fully responsive with mobile-first design approach, optimized for all screen sizes",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-routing-for-all-seven-pages-home-collection-collection-product-detail-product-id-customize-customize-about-us-about-login-login-and-contact-contact",
+      "title": "Implement routing for all seven pages: Home (/), Collection (/collection), Product Detail (/product/:id), Customize (/customize), About Us (/about), Login (/login), and Contact (/contact)",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-hero-banner-image-category-showcase-images-and-product-placeholder-images-as-static-assets-from-frontend-public-assets-generated",
+      "title": "Render generated hero banner image, category showcase images, and product placeholder images as static assets from frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-admin-panel-authentication-flow-so-that-users-authenticated-via-internet-identity-are-properly-recognized-as-admins-and-can-access-the-add-product-interface-without-seeing-you-don-t-have-admin-privileges-error-message",
+      "title": "Fix admin panel authentication flow so that users authenticated via Internet Identity are properly recognized as admins and can access the Add Product interface without seeing 'You don't have admin privileges' error message",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-configure-the-customization-form-to-send-all-customization-request-details-directly-to-whatsapp-number-91-9828288383-when-a-user-submits-interest-in-customized-products-including-pre-filled-message-with-customer-name-contact-details-product-specifications-wood-type-dimensions-and-any-additional-notes",
+      "title": "Configure the customization form to send all customization request details directly to WhatsApp number +91 9828288383 when a user submits interest in customized products, including pre-filled message with customer name, contact details, product specifications, wood type, dimensions, and any additional notes",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-investigate-and-fix-the-admin-panel-authentication-and-authorization-flow-so-that-users-authenticated-via-internet-identity-can-successfully-add-products-through-the-admin-panel-without-encountering-permission-errors-or-ui-blocking-issues",
+      "title": "Investigate and fix the admin panel authentication and authorization flow so that users authenticated via Internet Identity can successfully add products through the admin panel without encountering permission errors or UI blocking issues",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-detailed-error-logging-and-user-feedback-in-the-productform-component-to-surface-specific-failure-reasons-when-product-creation-fails-including-backend-error-messages-authentication-state-issues-and-network-failures",
+      "title": "Add detailed error logging and user feedback in the ProductForm component to surface specific failure reasons when product creation fails, including backend error messages, authentication state issues, and network failures",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-product-creation-flow-in-the-admin-panel-so-that-authenticated-admin-users-can-successfully-add-new-products-without-encountering-permission-errors-or-authorization-failures",
+      "title": "Fix the product creation flow in the admin panel so that authenticated admin users can successfully add new products without encountering permission errors or authorization failures",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-frontend-productform-error-handling-to-display-specific-backend-error-messages-when-product-creation-fails-including-authentication-failures-authorization-denials-validation-errors-and-network-issues",
+      "title": "Enhance frontend ProductForm error handling to display specific backend error messages when product creation fails, including authentication failures, authorization denials, validation errors, and network issues",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enable-full-product-management-capabilities-in-the-admin-panel-for-authenticated-administrators-including-the-ability-to-add-new-products-edit-existing-product-details-upload-and-manage-product-images-update-product-descriptions-and-remove-products-from-the-catalog",
+      "title": "Enable full product management capabilities in the admin panel for authenticated administrators, including the ability to add new products, edit existing product details, upload and manage product images, update product descriptions, and remove products from the catalog",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-category-management-functionality-is-fully-accessible-to-administrators-allowing-them-to-manage-and-assign-products-to-all-four-wood-categories-mango-wood-acacia-wood-line-range-customized-products",
+      "title": "Ensure category management functionality is fully accessible to administrators, allowing them to manage and assign products to all four wood categories (Mango Wood, Acacia Wood, Line Range, Customized Products)",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-grant-administrators-full-access-to-manage-whatsapp-inquiry-button-configurations-for-products-including-the-ability-to-customize-pre-filled-messages-and-whatsapp-integration-settings",
+      "title": "Grant administrators full access to manage WhatsApp inquiry button configurations for products, including the ability to customize pre-filled messages and WhatsApp integration settings",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-comprehensive-website-content-management-capabilities-to-administrators-enabling-them-to-update-and-manage-all-site-content-including-homepage-sections-about-page-information-and-contact-details",
+      "title": "Provide comprehensive website content management capabilities to administrators, enabling them to update and manage all site content including homepage sections, about page information, and contact details",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-the-frontend-adminpanel-component-correctly-displays-the-admin-interface-and-product-management-forms-immediately-after-successful-internet-identity-authentication-without-showing-permission-errors",
+      "title": "Verify that the frontend AdminPanel component correctly displays the admin interface and product management forms immediately after successful Internet Identity authentication without showing permission errors",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-all-label-for-attribute-mismatches-in-the-productform-component-so-that-every-label-s-htmlfor-value-exactly-matches-the-id-of-its-associated-form-field-resolving-the-two-incorrect-use-of-label-for-form-element-devtools-issues-panel-errors-shown-in-the-screenshot",
+      "title": "Fix all `<label for>` attribute mismatches in the `ProductForm` component so that every label's `htmlFor` value exactly matches the `id` of its associated form field, resolving the two 'Incorrect use of label for=FORM_ELEMENT' DevTools Issues panel errors shown in the screenshot.",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-completely-rebuild-the-adminpanel-page-frontend-src-pages-adminpanel-tsx-with-a-new-premium-luxury-admin-interface-the-panel-must-1-show-the-full-admin-interface-immediately-after-internet-identity-login-with-no-blocking-error-ui-for-authenticated-users-2-include-a-sidebar-navigation-with-sections-dashboard-products-categories-settings-3-apply-the-woodworkbytanishas-earthy-luxury-aesthetic-beige-warm-white-walnut-brown-matte-black-with-elegant-spacing-and-premium-typography",
+      "title": "Completely rebuild the AdminPanel page (frontend/src/pages/AdminPanel.tsx) with a new premium, luxury admin interface. The panel must: (1) show the full admin interface immediately after Internet Identity login with no blocking error UI for authenticated users; (2) include a sidebar navigation with sections: Dashboard, Products, Categories, Settings; (3) apply the WoodworkbyTanishas earthy luxury aesthetic (beige, warm white, walnut brown, matte black) with elegant spacing and premium typography.",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-admin-dashboard-section-inside-adminpanel-with-analytics-overview-cards-displaying-total-products-active-products-inactive-products-products-per-category-one-card-per-category-recent-customization-requests-last-5-showing-name-product-type-timestamp-and-total-contact-form-submissions-cards-must-use-a-clean-modern-design-with-icons-numbers-and-labels",
+      "title": "Implement the Admin Dashboard section inside AdminPanel with analytics overview cards displaying: Total Products, Active Products, Inactive Products, Products per Category (one card per category), Recent Customization Requests (last 5, showing name/product type/timestamp), and Total Contact Form Submissions. Cards must use a clean, modern design with icons, numbers, and labels.",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-products-management-section-in-the-admin-panel-with-full-add-edit-delete-capabilities-product-form-must-include-name-description-wood-type-category-finish-info-whatsapp-message-override-field-active-inactive-toggle-and-multiple-image-upload-images-must-be-compressed-client-side-before-encoding-to-base64-previewed-before-upload-individually-deletable-replaceable-the-product-list-must-show-all-products-with-thumbnail-name-category-active-status-and-edit-delete-actions",
+      "title": "Implement the Products management section in the admin panel with full add/edit/delete capabilities. Product form must include: name, description, wood type, category, finish info, WhatsApp message override field, active/inactive toggle, and multiple image upload. Images must be: compressed client-side before encoding to base64, previewed before upload, individually deletable/replaceable. The product list must show all products with thumbnail, name, category, active status, and edit/delete actions.",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-categories-management-section-in-the-admin-panel-allowing-the-admin-to-view-and-manage-the-four-wood-categories-mango-wood-acacia-wood-line-range-customised-products-display-each-category-with-its-product-count-and-allow-the-admin-to-filter-and-view-products-per-category-from-within-the-admin-panel",
+      "title": "Implement the Categories management section in the admin panel, allowing the admin to view and manage the four wood categories (Mango Wood, Acacia Wood, Line Range, Customised Products). Display each category with its product count and allow the admin to filter and view products per category from within the admin panel.",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-react-query-hooks-in-frontend-src-hooks-usequeries-ts-to-add-a-usegetanalyticssummary-hook-that-calls-the-new-getanalyticssummary-backend-endpoint-and-update-existing-product-hooks-to-support-the-new-isactive-and-whatsappmessage-fields-in-create-update-mutations",
+      "title": "Update the React Query hooks in frontend/src/hooks/useQueries.ts to add a useGetAnalyticsSummary hook that calls the new getAnalyticsSummary backend endpoint, and update existing product hooks to support the new isActive and whatsappMessage fields in create/update mutations.",
+      "reqIds": [
+        "REQ-58"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-components-adminproductssection-tsx-and-frontend-src-components-productform-tsx-remove-any-frontend-side-admin-privilege-checks-or-role-guards-that-prevent-the-add-edit-delete-product-ui-from-rendering-or-submitting-for-authenticated-users-the-only-gate-should-be-whether-the-user-is-logged-in-non-anonymous",
+      "title": "In `frontend/src/components/AdminProductsSection.tsx` and `frontend/src/components/ProductForm.tsx`, remove any frontend-side admin privilege checks or role guards that prevent the add/edit/delete product UI from rendering or submitting for authenticated users. The only gate should be whether the user is logged in (non-anonymous).",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-collection-page-frontend-src-pages-collection-tsx-and-the-admin-products-section-frontend-src-components-adminproductssection-tsx-to-use-the-new-paginated-listproducts-endpoint-display-10-products-initially-and-show-a-load-more-button-that-fetches-the-next-10-products-and-appends-them-to-the-existing-list-the-load-more-button-must-be-hidden-when-all-products-have-been-loaded",
+      "title": "Update the Collection page (`frontend/src/pages/Collection.tsx`) and the admin Products section (`frontend/src/components/AdminProductsSection.tsx`) to use the new paginated `listProducts` endpoint. Display 10 products initially and show a 'Load More' button that fetches the next 10 products and appends them to the existing list. The 'Load More' button must be hidden when all products have been loaded.",
+      "reqIds": [
+        "REQ-65"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-panel-categories-section-frontend-src-components-admincategoriessection-tsx-when-a-category-card-is-selected-and-its-detail-view-is-shown-add-an-add-product-to-this-category-button-clicking-this-button-must-open-the-product-form-same-form-used-in-the-products-section-with-the-category-field-pre-filled-and-locked-to-the-selected-category",
+      "title": "In the admin panel Categories section (`frontend/src/components/AdminCategoriesSection.tsx`), when a category card is selected and its detail view is shown, add an 'Add Product to this Category' button. Clicking this button must open the product form (same form used in the Products section) with the category field pre-filled and locked to the selected category.",
+      "reqIds": [
+        "REQ-66"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-contact-page-frontend-src-pages-contact-tsx-so-that-after-a-successful-form-submission-the-page-automatically-opens-whatsapp-with-the-pre-filled-message-url-returned-by-the-backend-targeting-91-9828288383-in-addition-to-showing-the-existing-success-confirmation-message",
+      "title": "Update the Contact page (`frontend/src/pages/Contact.tsx`) so that after a successful form submission, the page automatically opens WhatsApp with the pre-filled message URL returned by the backend (targeting +91 9828288383), in addition to showing the existing success confirmation message.",
+      "reqIds": [
+        "REQ-68"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-customize-page-frontend-src-pages-customize-tsx-so-that-customization-requests-are-saved-to-the-backend-via-the-submitcustomizationrequest-mutation-and-also-sent-to-whatsapp-91-9828288383-with-a-pre-filled-message-containing-customer-name-phone-email-product-type-wood-type-dimensions-finish-and-any-additional-notes-both-actions-must-happen-on-form-submission",
+      "title": "Update the Customize page (`frontend/src/pages/Customize.tsx`) so that customization requests are saved to the backend via the `submitCustomizationRequest` mutation AND also sent to WhatsApp (+91 9828288383) with a pre-filled message containing: customer name, phone, email, product type, wood type, dimensions, finish, and any additional notes. Both actions must happen on form submission.",
+      "reqIds": [
+        "REQ-69"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-pages-collection-tsx-to-use-the-new-paginated-listproducts-offset-limit-endpoint-on-initial-load-fetch-the-first-10-products-offset-0-limit-10-show-a-load-more-button-below-the-product-grid-that-fetches-the-next-10-products-offset-currentcount-limit-10-and-appends-them-to-the-existing-list-hide-the-load-more-button-when-currentcount-total-all-products-have-been-loaded",
+      "title": "Update `frontend/src/pages/Collection.tsx` to use the new paginated `listProducts(offset, limit)` endpoint. On initial load, fetch the first 10 products (`offset=0, limit=10`). Show a 'Load More' button below the product grid that fetches the next 10 products (`offset=currentCount, limit=10`) and appends them to the existing list. Hide the 'Load More' button when `currentCount >= total` (all products have been loaded).",
+      "reqIds": [
+        "REQ-72"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-adminproductssection-tsx-to-use-the-new-paginated-listproducts-offset-limit-endpoint-on-initial-load-fetch-10-products-show-a-load-more-button-that-appends-the-next-10-hide-the-button-when-all-products-are-loaded",
+      "title": "Update `frontend/src/components/AdminProductsSection.tsx` to use the new paginated `listProducts(offset, limit)` endpoint. On initial load fetch 10 products; show a 'Load More' button that appends the next 10. Hide the button when all products are loaded.",
+      "reqIds": [
+        "REQ-73"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-usegetproducts-or-equivalent-react-query-hook-in-frontend-src-hooks-usequeries-ts-to-call-the-paginated-listproducts-offset-limit-endpoint-the-hook-must-support-an-offset-parameter-return-both-the-products-array-and-total-count-and-support-appending-pages-for-the-load-more-pattern-used-in-collection-and-adminproductssection",
+      "title": "Update the `useGetProducts` (or equivalent) React Query hook in `frontend/src/hooks/useQueries.ts` to call the paginated `listProducts(offset, limit)` endpoint. The hook must support an `offset` parameter, return both the `products` array and `total` count, and support appending pages for the 'Load More' pattern used in Collection and AdminProductsSection.",
+      "reqIds": [
+        "REQ-74"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-adminproductssection-tsx-to-use-the-paginated-listproducts-offset-limit-endpoint-instead-of-the-unbounded-listproducts-call-on-initial-load-fetch-10-products-offset-0-limit-10-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-products-offset-currentcount-limit-10-and-appends-them-to-the-existing-list-hide-the-load-more-button-when-currentcount-total-all-products-have-been-loaded-this-fixes-the-ic0504-payload-size-error-4-555-808-bytes-3-145-728-limit-shown-in-the-screenshot",
+      "title": "Update `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` endpoint instead of the unbounded `listProducts` call. On initial load, fetch 10 products (`offset=0, limit=10`). Show a 'Load More' button below the product list that fetches the next 10 products (`offset=currentCount, limit=10`) and appends them to the existing list. Hide the 'Load More' button when `currentCount >= total` (all products have been loaded). This fixes the IC0504 payload size error (4,555,808 bytes > 3,145,728 limit) shown in the screenshot.",
+      "reqIds": [
+        "REQ-76"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-pages-adminpanel-tsx-to-remove-any-blocking-initialization-sequence-e-g-awaiting-getanalyticssummary-listproducts-or-any-other-backend-call-before-rendering-the-panel-must-render-the-full-sidebar-main-content-area-immediately-after-the-user-is-authenticated-non-anonymous-with-no-loading-spinner-or-initializing-admin-panel-gate-the-page-must-never-show-a-full-page-loader-that-can-hang-indefinitely",
+      "title": "Rewrite `frontend/src/pages/AdminPanel.tsx` to remove any blocking initialization sequence (e.g., awaiting `getAnalyticsSummary`, `listProducts`, or any other backend call before rendering). The panel must render the full sidebar + main content area immediately after the user is authenticated (non-anonymous), with no loading spinner or 'Initializing admin panel...' gate. The page must never show a full-page loader that can hang indefinitely.",
+      "reqIds": [
+        "REQ-77"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-pages-adminpanel-tsx-make-each-section-dashboard-products-categories-fetch-its-own-data-independently-and-lazily-data-for-a-section-is-only-fetched-when-the-user-navigates-to-that-section-each-section-must-show-its-own-inline-loading-state-skeleton-or-spinner-while-its-data-loads-completely-isolated-from-other-sections",
+      "title": "In `frontend/src/pages/AdminPanel.tsx`, make each section (Dashboard, Products, Categories) fetch its own data independently and lazily — data for a section is only fetched when the user navigates to that section. Each section must show its own inline loading state (skeleton or spinner) while its data loads, completely isolated from other sections.",
+      "reqIds": [
+        "REQ-78"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-pages-adminpanel-tsx-and-all-admin-sub-components-admindashboard-tsx-adminproductssection-tsx-admincategoriessection-tsx-wrap-every-backend-call-with-error-handling-and-a-timeout-so-that-if-getanalyticssummary-listproducts-or-any-other-call-fails-or-does-not-respond-within-15-seconds-the-section-shows-a-graceful-error-fallback-state-e-g-could-not-load-data-please-try-again-instead-of-hanging-indefinitely",
+      "title": "In `frontend/src/pages/AdminPanel.tsx` and all admin sub-components (`AdminDashboard.tsx`, `AdminProductsSection.tsx`, `AdminCategoriesSection.tsx`), wrap every backend call with error handling and a timeout so that if `getAnalyticsSummary`, `listProducts`, or any other call fails or does not respond within 15 seconds, the section shows a graceful error/fallback state (e.g., 'Could not load data. Please try again.') instead of hanging indefinitely.",
+      "reqIds": [
+        "REQ-79"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-pages-adminpanel-tsx-so-it-never-shows-a-full-page-initializing-admin-panel-spinner-the-component-must-render-the-full-sidebar-main-content-area-immediately-once-the-user-is-authenticated-non-anonymous-with-zero-blocking-backend-calls-before-first-render-remove-any-useeffect-or-initialization-sequence-that-awaits-getanalyticssummary-listproducts-or-any-other-backend-call-before-revealing-the-ui",
+      "title": "Rewrite `frontend/src/pages/AdminPanel.tsx` so it never shows a full-page 'Initializing admin panel...' spinner. The component must render the full sidebar + main content area immediately once the user is authenticated (non-anonymous), with zero blocking backend calls before first render. Remove any `useEffect` or initialization sequence that awaits `getAnalyticsSummary`, `listProducts`, or any other backend call before revealing the UI.",
+      "reqIds": [
+        "REQ-80"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-pages-adminpanel-tsx-implement-lazy-per-section-data-fetching-the-dashboard-section-fetches-analytics-only-when-the-user-navigates-to-dashboard-the-products-section-fetches-the-product-list-only-when-navigated-to-and-the-categories-section-fetches-category-data-only-when-navigated-to-each-section-must-display-its-own-inline-skeleton-spinner-while-its-data-loads-completely-isolated-from-other-sections",
+      "title": "In `frontend/src/pages/AdminPanel.tsx`, implement lazy, per-section data fetching: the Dashboard section fetches analytics only when the user navigates to Dashboard, the Products section fetches the product list only when navigated to, and the Categories section fetches category data only when navigated to. Each section must display its own inline skeleton/spinner while its data loads, completely isolated from other sections.",
+      "reqIds": [
+        "REQ-81"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-pages-adminpanel-tsx-and-all-admin-sub-components-admindashboard-tsx-adminproductssection-tsx-admincategoriessection-tsx-wrap-every-backend-call-with-a-15-second-timeout-and-error-handling-if-any-call-getanalyticssummary-listproducts-or-others-fails-or-does-not-respond-within-15-seconds-the-affected-section-must-show-a-graceful-error-state-e-g-could-not-load-data-please-try-again-with-a-retry-button-instead-of-hanging-indefinitely",
+      "title": "In `frontend/src/pages/AdminPanel.tsx` and all admin sub-components (`AdminDashboard.tsx`, `AdminProductsSection.tsx`, `AdminCategoriesSection.tsx`), wrap every backend call with a 15-second timeout and error handling. If any call — `getAnalyticsSummary`, `listProducts`, or others — fails or does not respond within 15 seconds, the affected section must show a graceful error state (e.g., 'Could not load data. Please try again.' with a retry button) instead of hanging indefinitely.",
+      "reqIds": [
+        "REQ-82"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-hooks-useactor-ts-or-wherever-createactor-is-invoked-audit-and-fix-the-actor-construction-so-that-when-an-authenticated-internet-identity-is-present-the-actor-is-built-from-that-identity-s-agent-and-stored-returned-synchronously-as-a-stable-non-null-reference-ensure-the-actor-is-never-returned-as-null-or-undefined-after-a-successful-login-if-the-identity-is-available-at-hook-mount-time-construct-the-actor-immediately-without-waiting-for-any-additional-async-trigger",
+      "title": "In `frontend/src/hooks/useActor.ts` (or wherever `createActor` is invoked), audit and fix the actor construction so that when an authenticated Internet Identity is present the actor is built from that identity's agent and stored/returned synchronously as a stable, non-null reference. Ensure the actor is never returned as `null` or `undefined` after a successful login. If the identity is available at hook mount time, construct the actor immediately without waiting for any additional async trigger.",
+      "reqIds": [
+        "REQ-83"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-components-productform-tsx-add-a-guard-that-checks-whether-the-actor-is-available-before-the-form-s-submit-handler-fires-if-the-actor-is-not-yet-ready-display-a-clear-inline-message-e-g-authenticating-please-wait-a-moment-and-try-again-and-disable-the-submit-button-once-the-actor-becomes-available-re-enable-submission-automatically-without-requiring-a-page-reload",
+      "title": "In `frontend/src/components/ProductForm.tsx`, add a guard that checks whether the actor is available before the form's submit handler fires. If the actor is not yet ready, display a clear inline message (e.g., 'Authenticating — please wait a moment and try again') and disable the submit button. Once the actor becomes available, re-enable submission automatically without requiring a page reload.",
+      "reqIds": [
+        "REQ-84"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-frontend-src-components-adminproductssection-tsx-ensure-that-the-actor-instance-used-for-addproduct-updateproduct-and-deleteproduct-mutations-is-sourced-from-the-same-reactive-actor-hook-used-throughout-the-admin-panel-replace-any-direct-or-stale-actor-references-with-the-live-authenticated-actor-from-useactor-if-the-actor-is-unavailable-when-a-mutation-is-triggered-surface-a-user-friendly-error-toast-session-not-ready-please-wait-or-refresh-rather-than-propagating-a-raw-exception",
+      "title": "In `frontend/src/components/AdminProductsSection.tsx`, ensure that the actor instance used for `addProduct`, `updateProduct`, and `deleteProduct` mutations is sourced from the same reactive actor hook used throughout the admin panel. Replace any direct or stale actor references with the live authenticated actor from `useActor`. If the actor is unavailable when a mutation is triggered, surface a user-friendly error toast ('Session not ready. Please wait or refresh.') rather than propagating a raw exception.",
+      "reqIds": [
+        "REQ-85"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-hooks-usequeries-ts-so-the-uselistproducts-or-equivalent-hook-calls-the-paginated-listproducts-offset-limit-endpoint-the-hook-must-accept-an-offset-parameter-return-both-the-products-array-and-the-total-count-and-support-the-load-more-append-pattern-used-in-both-adminproductssection-and-collection",
+      "title": "Update `frontend/src/hooks/useQueries.ts` so the `useListProducts` (or equivalent) hook calls the paginated `listProducts(offset, limit)` endpoint. The hook must accept an `offset` parameter, return both the `products` array and the `total` count, and support the 'Load More' append pattern used in both `AdminProductsSection` and `Collection`.",
+      "reqIds": [
+        "REQ-88"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-adminproductssection-tsx-to-use-the-paginated-listproducts-offset-limit-endpoint-via-the-updated-hook-on-initial-load-fetch-10-products-offset-0-limit-10-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-products-offset-currentcount-limit-10-and-appends-them-to-the-existing-list-hide-the-load-more-button-when-currentcount-total-all-products-loaded-if-the-backend-call-fails-or-times-out-show-a-graceful-error-state-with-a-retry-button",
+      "title": "Update `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` endpoint via the updated hook. On initial load, fetch 10 products (offset=0, limit=10). Show a 'Load More' button below the product list that fetches the next 10 products (offset=currentCount, limit=10) and appends them to the existing list. Hide the 'Load More' button when currentCount >= total (all products loaded). If the backend call fails or times out, show a graceful error state with a retry button.",
+      "reqIds": [
+        "REQ-89"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-the-uselistproducts-or-equivalent-hook-in-frontend-src-hooks-usequeries-ts-to-call-the-paginated-listproducts-offset-nat-limit-nat-backend-endpoint-the-hook-must-accept-an-offset-parameter-defaulting-to-0-use-a-fixed-limit-of-10-and-return-both-the-products-array-and-the-total-count-it-must-support-the-load-more-append-pattern-successive-calls-with-increasing-offsets-append-results-to-the-accumulated-list",
+      "title": "Rewrite the `useListProducts` (or equivalent) hook in `frontend/src/hooks/useQueries.ts` to call the paginated `listProducts(offset: Nat, limit: Nat)` backend endpoint. The hook must accept an `offset` parameter (defaulting to 0), use a fixed `limit` of 10, and return both the `products` array and the `total` count. It must support the 'Load More' append pattern: successive calls with increasing offsets append results to the accumulated list.",
+      "reqIds": [
+        "REQ-91"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-components-adminproductssection-tsx-to-use-the-paginated-listproducts-offset-limit-endpoint-via-the-updated-hook-from-req-91-on-initial-mount-fetch-10-products-offset-0-limit-10-maintain-a-local-products-array-and-offset-counter-in-component-state-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-offset-currentcount-limit-10-and-appends-them-to-the-existing-list-hide-the-load-more-button-when-currentcount-total-if-the-backend-call-fails-or-does-not-respond-within-15-seconds-show-a-graceful-error-state-with-message-could-not-load-products-please-try-again-and-a-retry-button-do-not-make-any-unbounded-listproducts-call",
+      "title": "Rewrite `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` endpoint via the updated hook from REQ-91. On initial mount, fetch 10 products (`offset=0, limit=10`). Maintain a local `products` array and `offset` counter in component state. Show a 'Load More' button below the product list that fetches the next 10 (`offset=currentCount, limit=10`) and appends them to the existing list. Hide the 'Load More' button when `currentCount >= total`. If the backend call fails or does not respond within 15 seconds, show a graceful error state with message 'Could not load products. Please try again.' and a Retry button. Do not make any unbounded `listProducts()` call.",
+      "reqIds": [
+        "REQ-92"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-pages-collection-tsx-to-use-the-same-paginated-listproducts-offset-limit-hook-from-req-91-on-initial-load-fetch-the-first-10-products-offset-0-limit-10-show-a-load-more-button-below-the-product-grid-that-fetches-the-next-10-and-appends-them-hide-the-button-when-currentcount-total-ensure-no-unbounded-product-fetch-is-triggered-from-this-page",
+      "title": "Update `frontend/src/pages/Collection.tsx` to use the same paginated `listProducts(offset, limit)` hook from REQ-91. On initial load fetch the first 10 products (`offset=0, limit=10`). Show a 'Load More' button below the product grid that fetches the next 10 and appends them. Hide the button when `currentCount >= total`. Ensure no unbounded product fetch is triggered from this page.",
+      "reqIds": [
+        "REQ-93"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-and-fix-all-typescript-compilation-errors-in-the-frontend-that-caused-the-version-20-deployment-to-fail-ensure-frontend-src-hooks-usequeries-ts-frontend-src-components-adminproductssection-tsx-and-frontend-src-pages-collection-tsx-correctly-call-the-paginated-listproducts-offset-limit-endpoint-handle-the-products-total-response-shape-and-compile-without-type-errors",
+      "title": "Audit and fix all TypeScript compilation errors in the frontend that caused the Version 20 deployment to fail. Ensure `frontend/src/hooks/useQueries.ts`, `frontend/src/components/AdminProductsSection.tsx`, and `frontend/src/pages/Collection.tsx` correctly call the paginated `listProducts(offset, limit)` endpoint, handle the `{ products, total }` response shape, and compile without type errors.",
+      "reqIds": [
+        "REQ-95"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-authenticated-actor-construction-so-that-createactor-is-never-called-with-both-an-agent-parameter-and-agentoptions-simultaneously-when-an-authenticated-internet-identity-is-present-construct-a-single-httpagent-from-that-identity-and-pass-only-the-agent-parameter-when-unauthenticated-pass-only-agentoptions-with-the-anonymous-configuration-this-ensures-the-correct-non-anonymous-principal-is-forwarded-to-all-backend-calls-including-admin-endpoints-resolving-the-actor-not-available-error-in-productform",
+      "title": "Fix the authenticated actor construction so that `createActor` is never called with both an `agent` parameter and `agentOptions` simultaneously. When an authenticated Internet Identity is present, construct a single `HttpAgent` from that identity and pass only the `agent` parameter. When unauthenticated, pass only `agentOptions` with the anonymous configuration. This ensures the correct non-anonymous principal is forwarded to all backend calls including admin endpoints, resolving the 'Actor not available' error in `ProductForm`.",
+      "reqIds": [
+        "REQ-96"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-components-admindashboard-tsx-to-fix-the-error-message-that-appears-instead-of-analytics-data-the-component-must-use-the-usegetanalyticssummary-hook-from-usequeries-ts-with-proper-error-handling-if-the-backend-call-fails-or-does-not-respond-within-15-seconds-show-a-graceful-inline-error-state-with-a-retry-button-do-not-show-a-full-page-error-only-the-dashboard-section-should-reflect-the-error-state-on-success-display-all-analytics-cards-total-products-active-products-inactive-products-products-per-category-recent-customization-requests-last-5-and-total-contact-form-submissions",
+      "title": "Rewrite `frontend/src/components/AdminDashboard.tsx` to fix the error message that appears instead of analytics data. The component must use the `useGetAnalyticsSummary` hook from `useQueries.ts` with proper error handling. If the backend call fails or does not respond within 15 seconds, show a graceful inline error state with a 'Retry' button. Do not show a full-page error — only the dashboard section should reflect the error state. On success, display all analytics cards: Total Products, Active Products, Inactive Products, products per category, recent customization requests (last 5), and total contact form submissions.",
+      "reqIds": [
+        "REQ-97"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-hooks-usequeries-ts-to-ensure-the-paginated-product-listing-hook-e-g-uselistproducts-calls-only-the-listproducts-offset-nat-limit-nat-backend-endpoint-the-hook-must-accept-an-offset-parameter-defaulting-to-0-use-a-fixed-limit-of-10-and-return-both-the-products-array-and-total-count-remove-any-reference-to-an-unbounded-listproducts-call-with-no-parameters-the-hook-must-support-the-load-more-append-pattern-where-successive-calls-with-increasing-offsets-accumulate-results",
+      "title": "Rewrite `frontend/src/hooks/useQueries.ts` to ensure the paginated product listing hook (e.g., `useListProducts`) calls only the `listProducts(offset: Nat, limit: Nat)` backend endpoint. The hook must accept an `offset` parameter (defaulting to 0), use a fixed `limit` of 10, and return both the `products` array and `total` count. Remove any reference to an unbounded `listProducts()` call with no parameters. The hook must support the 'Load More' append pattern where successive calls with increasing offsets accumulate results.",
+      "reqIds": [
+        "REQ-99"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-components-adminproductssection-tsx-to-exclusively-use-the-paginated-listproducts-offset-limit-hook-from-req-99-on-initial-mount-fetch-10-products-offset-0-limit-10-maintain-a-local-products-array-and-offset-counter-in-component-state-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-offset-currentcount-limit-10-and-appends-them-hide-the-load-more-button-when-currentcount-total-if-the-backend-call-fails-or-does-not-respond-within-15-seconds-show-a-graceful-error-state-with-could-not-load-products-please-try-again-and-a-retry-button-eliminate-every-unbounded-listproducts-call-from-this-component",
+      "title": "Rewrite `frontend/src/components/AdminProductsSection.tsx` to exclusively use the paginated `listProducts(offset, limit)` hook from REQ-99. On initial mount, fetch 10 products (`offset=0, limit=10`). Maintain a local `products` array and `offset` counter in component state. Show a 'Load More' button below the product list that fetches the next 10 (`offset=currentCount, limit=10`) and appends them. Hide the 'Load More' button when `currentCount >= total`. If the backend call fails or does not respond within 15 seconds, show a graceful error state with 'Could not load products. Please try again.' and a Retry button. Eliminate every unbounded `listProducts()` call from this component.",
+      "reqIds": [
+        "REQ-100"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-frontend-src-pages-collection-tsx-to-confirm-it-uses-the-paginated-listproducts-offset-limit-hook-from-req-99-exclusively-if-any-unbounded-product-fetch-remains-replace-it-with-the-paginated-pattern-fetch-10-on-load-append-10-on-load-more-hide-button-when-currentcount-total-no-unbounded-product-fetch-must-be-triggered-from-this-page",
+      "title": "Audit `frontend/src/pages/Collection.tsx` to confirm it uses the paginated `listProducts(offset, limit)` hook from REQ-99 exclusively. If any unbounded product fetch remains, replace it with the paginated pattern: fetch 10 on load, append 10 on 'Load More', hide button when `currentCount >= total`. No unbounded product fetch must be triggered from this page.",
+      "reqIds": [
+        "REQ-101"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-adminproductssection-tsx-to-use-the-paginated-listproducts-offset-limit-hook-from-req-106-on-initial-mount-fetch-10-products-offset-0-limit-10-maintain-a-local-products-array-and-offset-counter-in-component-state-show-a-load-more-button-below-the-product-list-that-fetches-the-next-10-offset-currentcount-limit-10-and-appends-them-hide-the-load-more-button-when-currentcount-total-if-the-backend-call-fails-or-does-not-respond-within-15-seconds-show-a-graceful-error-state-with-could-not-load-products-please-try-again-and-a-retry-button-eliminate-every-unbounded-listproducts-call-from-this-component",
+      "title": "Update `frontend/src/components/AdminProductsSection.tsx` to use the paginated `listProducts(offset, limit)` hook from REQ-106. On initial mount, fetch 10 products (`offset=0, limit=10`). Maintain a local `products` array and `offset` counter in component state. Show a 'Load More' button below the product list that fetches the next 10 (`offset=currentCount, limit=10`) and appends them. Hide the 'Load More' button when `currentCount >= total`. If the backend call fails or does not respond within 15 seconds, show a graceful error state with 'Could not load products. Please try again.' and a Retry button. Eliminate every unbounded `listProducts()` call from this component.",
+      "reqIds": [
+        "REQ-107"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-components-productcard-tsx-frontend-src-components-imagegallery-tsx-and-frontend-src-pages-productdetail-tsx-to-render-product-images-using-the-imageurl-text-string-field-directly-as-an-img-src-product-imageurl-rather-than-converting-raw-byte-arrays-to-object-urls-this-aligns-with-the-updated-backend-product-type-that-stores-external-url-references-instead-of-binary-blobs",
+      "title": "Update `frontend/src/components/ProductCard.tsx`, `frontend/src/components/ImageGallery.tsx`, and `frontend/src/pages/ProductDetail.tsx` to render product images using the `imageUrl: Text` string field directly as an `<img src={product.imageUrl}>` rather than converting raw byte arrays to object URLs. This aligns with the updated backend `Product` type that stores external URL references instead of binary blobs.",
+      "reqIds": [
+        "REQ-109"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Home page with hero banner, category showcase, featured products, and CTAs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Collection page with wood categories (Mango, Acacia, Line Range, Customised) and product grid",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Product detail page with image gallery, wood info, and WhatsApp enquiry",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Customize page with form (name, phone, email, product type, wood type, dimensions, message, image upload)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "About Us page with brand story, location, and contact info",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Login page with minimal luxury design",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Contact page with form and location details",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Floating WhatsApp button on all pages with auto-message format",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Admin panel to add/remove products",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement backend data models for products with fields: id, name, description, woodType (Mango Wood, Acacia Wood, Line Range, Customised Products), category, imageUrls (array), finishInfo, and isActive status",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create backend API endpoints for admin operations: addProduct, updateProduct, deleteProduct, and listProducts with authentication check",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create backend query endpoints: getProducts (with optional category filter), getProductById, and getFeaturedProducts",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement backend customization request storage with fields: name, phone, email, productType, woodType, dimensions, message, referenceImageUrl, timestamp, and status",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Create backend contact form submission storage with fields: name, email, message, timestamp",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement user authentication using Internet Identity for admin access",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Add 30 Mango Wood furniture products to website (side tables, dining tables, coffee tables, console tables, benches, storage cabinets, C-shaped tables, nesting tables)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add 30 new Mango Wood furniture products to the backend database using the uploaded product images (p45_97.png, p25_54.png, p45_95.png, p52_114.png, p21_37.png, p17_26.png, p20_32.png, p22_41.png, p21_38.png, p45_96.png, p47_102.png, p52_115.png, p57_126.png, p19_30.png, p56_124.png, p67_150.png, p61_138.png, p69_154.png, p23_43.png, p48_105.png, p60_135.png, p49_108.png, p11_40.png, p18_28.png, p72_161.png, p62_139.png, p48_104.png, p57_125.png, p9_10.png, p55_122.png). Each product should include: product name based on furniture type and style, descriptive text highlighting wood grain and craftsmanship, wood type set to 'Mango Wood', category set to 'Mango Wood', finish information, and isActive status set to true",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Store and serve the 30 uploaded product images (p45_97.png through p55_122.png) as static assets in frontend/public/assets/generated so they can be displayed in the product catalog",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Fix admin panel authentication so logged-in admins can access Add Product interface",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Configure customization form submissions to send details directly to WhatsApp number +91 9828288383",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Verify that the backend addProduct mutation properly validates admin role using the authorization mixin and returns clear error messages when authorization fails, including checking the isAdmin flag and role verification logic",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Debug and fix the admin role verification logic in the backend to ensure Internet Identity authenticated users are correctly granted admin privileges and can pass authorization checks when accessing the admin panel",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Add comprehensive logging in the backend addProduct, updateProduct, and deleteProduct endpoints to capture authorization state, identity principal, role verification results, and specific failure points for debugging admin access issues",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Review and fix the user profile initialization and role assignment logic to ensure new Internet Identity users are properly registered with admin role when first logging in to the admin panel",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Grant full administrator permissions and super admin role to the site owner for complete backend control including product management, category management, image uploads, and all CMS operations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Modify the backend user profile initialization logic to automatically grant administrator role to the authenticated Internet Identity principal, ensuring the isAdmin flag is set to true and the role is set to 'admin' when users log in through Internet Identity",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Update the backend authorization logic in all admin-protected endpoints (addProduct, updateProduct, deleteProduct) to correctly recognize Internet Identity authenticated users as administrators and allow them to pass authorization checks",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Modify the backend user profile initialization in the getOrCreateProfile function to automatically set isAdmin = true and role = #admin for all authenticated Internet Identity principals, removing any conditional checks that prevent admin access",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Update the isAuthorized function in the authorization mixin to ensure it correctly recognizes users with isAdmin = true flag as authorized administrators, logging the authorization check result",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Remove or bypass any role-based authorization checks in addProduct, updateProduct, and deleteProduct endpoints that could prevent authenticated users from performing admin operations, ensuring all authenticated principals can execute these functions",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Add detailed debug logging throughout the authentication and authorization flow in the backend, including principal extraction, profile lookup, isAdmin flag status, role verification, and the final authorization decision for each admin endpoint call",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Fix the actor initialization in the frontend so that createActor is never called with both an `agent` and `agentOptions` simultaneously. When an authenticated Internet Identity identity is available, construct a single HttpAgent from that identity and pass only the `agent` parameter to createActor, omitting `agentOptions`. When unauthenticated, pass only `agentOptions` with the default anonymous configuration. This ensures the correct Internet Identity principal is forwarded to all backend calls including admin endpoints.",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "After fixing the agent initialization conflict, verify that the AdminPanel and ProductForm components can successfully invoke addProduct, updateProduct, and deleteProduct backend calls using the properly authenticated actor, and that no 'You don't have admin privileges' or authorization failure errors appear for a logged-in admin user.",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Rewrite the backend `getOrCreateProfile` function to unconditionally set `isAdmin = true` and `role = #admin` for every authenticated Internet Identity principal, removing any conditional checks or guards that prevent admin role assignment.",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-39",
+      "summary": "Fix the `isAuthorized` function (and any authorization mixin) in the backend so that it returns `true` whenever the caller's profile has `isAdmin = true`, and logs the principal, isAdmin flag, and final authorization decision for every admin endpoint call.",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-40",
+      "summary": "Remove or bypass any secondary role-based authorization guards inside the `addProduct`, `updateProduct`, and `deleteProduct` backend endpoints that could block authenticated principals from executing admin operations, ensuring a single unified isAdmin check is the sole gatekeeper.",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Fix the frontend `useActor.ts`-adjacent actor creation logic so that `createActor` is never invoked with both an `agent` parameter and `agentOptions` simultaneously. When an authenticated Internet Identity identity is present, construct a single `HttpAgent` from that identity and pass only `agent`; when unauthenticated, pass only `agentOptions` with the anonymous configuration.",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Update the `AdminPanel` page component to remove the 'You do not have admin privileges' blocking error UI for authenticated users. The panel should display the full product management interface (add, edit, delete, bulk import) immediately after successful Internet Identity login, without requiring any additional manual role grants.",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Completely rebuild admin panel with simplified authentication: all Internet Identity authenticated users automatically get admin access, no role-based checks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-44",
+      "summary": "Admin dashboard analytics cards: total products, active vs inactive count, products per category, recent customization requests, contact form submissions count, WhatsApp inquiries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-45",
+      "summary": "Product management with multiple image upload (base64 with client-side compression), image preview, delete/replace individual images, active/inactive toggle, and WhatsApp integration settings per product",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-46",
+      "summary": "Category management interface in admin panel for all four wood categories (Mango Wood, Acacia Wood, Line Range, Customised Products)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "Completely rebuild the backend authentication and authorization model: remove all role-based access control mixins and role checks from addProduct, updateProduct, and deleteProduct endpoints. Replace with a single simplified check that grants admin access to any authenticated Internet Identity principal (i.e., any non-anonymous caller is authorized). Update getOrCreateProfile to unconditionally set isAdmin = true and role = #admin for every authenticated principal.",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-48",
+      "summary": "Add backend query endpoints to support the admin dashboard analytics: getAnalyticsSummary returning total product count, active product count, inactive product count, products grouped by category, total customization request count, total contact form submission count, and a list of the 5 most recent customization requests and contact submissions.",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-49",
+      "summary": "Update the Product data model in the backend to include an isActive boolean field (defaulting to true) and a whatsappMessage optional text field for per-product WhatsApp integration customization. Update addProduct and updateProduct to accept and persist these new fields. Ensure existing products without these fields are handled gracefully.",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-55",
+      "summary": "Fix the actor initialization in the frontend so that when an authenticated Internet Identity is present, a single HttpAgent is constructed from that identity and passed only as the `agent` parameter to createActor, with no agentOptions passed simultaneously. When unauthenticated, pass only agentOptions with the anonymous configuration. This ensures the correct Internet Identity principal reaches all backend calls including admin endpoints.",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-56",
+      "summary": "Replace Internet Identity authentication with custom admin login (username: Harsh Rawal, password: Harsh@0808) and customer account registration with email/password",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-57",
+      "summary": "Upgrade Customize page with hero section 'Craft Your Dream Furniture', 3 premium feature cards, enhanced form (furniture type/wood type dropdowns, dimensions, finish, reference image upload), WhatsApp CTA, trust section, and 'See Our Custom Work' gallery using existing product images",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-58",
+      "summary": "Fix admin panel 'You do not have admin privileges' blocking error by removing role/privilege checks in frontend AdminPanel and backend addProduct/updateProduct/deleteProduct endpoints, replacing with single non-anonymous caller check",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-59",
+      "summary": "Rewrite the backend authorization logic in `backend/main.mo` so that `addProduct`, `updateProduct`, and `deleteProduct` endpoints use a single, simple check: if `msg.caller != Principal.anonymous()`, the call is authorized. Remove all role-based checks, mixin-based `isAuthorized` calls, profile lookups, and `isAdmin` flag checks from these three endpoints entirely.",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-60",
+      "summary": "In `frontend/src/pages/AdminPanel.tsx`, remove the 'You do not have admin privileges' blocking error UI entirely. After a user is authenticated (Internet Identity session exists and identity is not anonymous), render the full admin panel interface — sidebar, dashboard, products, categories — immediately without any privilege gate or role check.",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-61",
+      "summary": "Fix the actor construction in `frontend/src/hooks/useActor.ts` (or wherever `createActor` is called) so that when an authenticated Internet Identity is present, a single `HttpAgent` is constructed from that identity and passed only as the `agent` parameter to `createActor`, with no `agentOptions` passed simultaneously. When unauthenticated, pass only `agentOptions` with the default anonymous configuration. This ensures the correct non-anonymous principal is forwarded to the backend on every admin call.",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-62",
+      "summary": "Fix 'Failed to load products' IC payload limit error by adding pagination to listProducts — 10 products per page with a 'Load More' button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-63",
+      "summary": "In admin panel Categories section, when a category is selected/viewed, show an 'Add Product to this Category' button with that category pre-filled in the product form",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-64",
+      "summary": "Send contact form submissions and customization requests to WhatsApp (+91 9828288383) AND store/display them in the admin panel dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-65",
+      "summary": "Add a paginated `listProducts` backend endpoint that accepts `offset: Nat` and `limit: Nat` parameters and returns a slice of products plus a `total: Nat` count. The default page size must be 10. Remove or deprecate the existing unbounded `listProducts` call that returns all products at once, which causes the IC payload size to exceed the 3.14MB limit (confirmed by the screenshot showing a 10MB response rejection with error IC0504).",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-68",
+      "summary": "Update the backend contact form submission handler (`submitContactForm`) so that after saving the submission to stable storage, it also constructs a WhatsApp-compatible pre-filled message URL with all form fields (name, email, message, timestamp) targeting WhatsApp number +91 9828288383. Return this WhatsApp URL in the response so the frontend can open it automatically or provide a link.",
+      "reqIds": [
+        "REQ-67"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-71",
+      "summary": "Ensure the admin panel Dashboard section (`frontend/src/components/AdminDashboard.tsx`) correctly displays all stored contact form submissions and customization requests fetched from the backend, showing at minimum: the 5 most recent customization requests (name, product type, timestamp) and the total count of contact form submissions.",
+      "reqIds": [
+        "REQ-70"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-72",
+      "summary": "Update the backend `listProducts` query in `backend/main.mo` to accept `offset: Nat` and `limit: Nat` parameters and return only a slice of products plus a `total: Nat` count. Remove or replace the existing unbounded `listProducts` that returns all products at once (which causes the IC0504 payload error — confirmed 10,004,331 bytes exceeding the 3,145,728-byte limit). The new signature must be: `listProducts(offset: Nat, limit: Nat) : async { products: [Product]; total: Nat }`. Default page size is 10.",
+      "reqIds": [
+        "REQ-71"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-73",
+      "summary": "In `backend/main.mo`, remove the admin-only authorization guard from the paginated `listProducts(offset: Nat, limit: Nat)` endpoint so that any caller — authenticated or anonymous — can fetch the paginated product list without receiving an 'Unauthorized: Only admins can list all products' error. The endpoint must remain functional and return `{ products: [Product]; total: Nat }` as before.",
+      "reqIds": [
+        "REQ-75"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-74",
+      "summary": "In `backend/main.mo`, remove the admin-only authorization guard from the `getAnalyticsSummary` endpoint so that any authenticated (non-anonymous) caller can fetch analytics data without receiving the 'Unauthorized: Only admins can view analytics' error. The endpoint must continue to return the full analytics summary as before.",
+      "reqIds": [
+        "REQ-86"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-75",
+      "summary": "Update `backend/main.mo` so the paginated `listProducts(offset: Nat, limit: Nat)` endpoint has no authorization guard — any caller (authenticated or anonymous) can call it. The endpoint must return `{ products: [Product]; total: Nat }`. Remove or replace any existing unbounded `listProducts` that returns all products at once, as it causes the IC0504 payload size error (4,555,808 bytes exceeding the 3,145,728-byte limit).",
+      "reqIds": [
+        "REQ-87"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-76",
+      "summary": "Rewrite the `listProducts` public query in `backend/main.mo` to accept `offset: Nat` and `limit: Nat` parameters and return `{ products: [Product]; total: Nat }` — slicing the internal products array to `Array.subArray(allProducts, offset, min(limit, total - offset))` before returning. Remove or replace any existing unbounded `listProducts` that returns all products at once. No authorization guard must be applied — any caller (anonymous or authenticated) must be able to call this endpoint. This is the root cause of the IC0504 payload size error (4,555,808 bytes > 3,145,728 limit).",
+      "reqIds": [
+        "REQ-90"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-77",
+      "summary": "Audit and fix all compilation and runtime errors in `backend/main.mo` that caused the Version 20 deployment to fail. Ensure the paginated `listProducts(offset: Nat, limit: Nat)` endpoint compiles cleanly, has no authorization guard, returns `{ products: [Product]; total: Nat }`, and does not exceed the IC message size limit. Remove any unbounded `listProducts` call that returns all products at once.",
+      "reqIds": [
+        "REQ-94"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-79",
+      "summary": "Audit `backend/main.mo` to confirm the paginated `listProducts(offset: Nat, limit: Nat)` endpoint exists, has no authorization guard, correctly slices the products array, and returns `{ products: [Product]; total: Nat }`. If any unbounded `listProducts` variant (returning all products at once) still exists, remove or replace it entirely. The endpoint must be callable by any caller — authenticated or anonymous — without error.",
+      "reqIds": [
+        "REQ-98"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-80",
+      "summary": "In `backend/main.mo`, rewrite the `listProducts` public query to accept `offset: Nat` and `limit: Nat` parameters and return `{ products: [Product]; total: Nat }`. Slice the internal products array using `Array.subArray` (or equivalent) with bounds `offset` to `min(offset + limit, total)` before returning. Remove any existing unbounded `listProducts` variant that returns all products at once (root cause of IC0504 payload size error: 4,555,808 bytes exceeding the 3,145,728-byte limit). Apply NO authorization guard — any caller (anonymous or authenticated) must be able to call this endpoint without error.",
+      "reqIds": [
+        "REQ-102"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-81",
+      "summary": "In `backend/main.mo`, update the `Product` type to store `imageUrl: Text` (an external URL reference) instead of raw image bytes or base64-encoded blobs. Update `addProduct` and `updateProduct` to accept and persist `imageUrl: Text`. Handle any existing products without this field gracefully (default to empty string). This keeps individual product records small and prevents payload size violations.",
+      "reqIds": [
+        "REQ-103"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-82",
+      "summary": "In `backend/main.mo`, remove the admin-only authorization guard from the `getAnalyticsSummary` endpoint. Replace the `if (not isAdmin(caller)) { return #err(\"Only admins can view analytics\") }` check with a non-anonymous caller check: any authenticated (non-anonymous) caller must be able to fetch analytics data. The endpoint must continue to return the full analytics summary (total products, active/inactive counts, products per category, recent customization requests, total contact submissions).",
+      "reqIds": [
+        "REQ-104"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-83",
+      "summary": "In `backend/main.mo`, keep the `admins` stable variable with a hardcoded principal for write operations (`addProduct`, `updateProduct`, `deleteProduct`). These endpoints must use the simple non-anonymous caller check (any `msg.caller != Principal.anonymous()` is authorized) as the sole gatekeeper — removing all role-based mixin checks, profile lookups, and `isAdmin` flag checks. This ensures authenticated Internet Identity users can perform product management without encountering permission errors.",
+      "reqIds": [
+        "REQ-105"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-84",
+      "summary": "Update `frontend/src/hooks/useQueries.ts` so the `useListProducts` (or equivalent) hook exclusively calls the paginated `listProducts(offset: Nat, limit: Nat)` backend endpoint. The hook must accept an `offset` parameter (defaulting to 0), use a fixed `limit` of 10, return both the `products` array and `total` count, and support the 'Load More' append pattern (successive calls with increasing offsets accumulate results). Remove any reference to an unbounded `listProducts()` call with no parameters.",
+      "reqIds": [
+        "REQ-106"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-86",
+      "summary": "Update `frontend/src/pages/Collection.tsx` to use the paginated `listProducts(offset, limit)` hook from REQ-106 exclusively. On initial load fetch the first 10 products (`offset=0, limit=10`). Show a 'Load More' button below the product grid that fetches the next 10 and appends them. Hide the button when `currentCount >= total`. Ensure no unbounded product fetch is triggered from this page. TypeScript must compile without errors.",
+      "reqIds": [
+        "REQ-108"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "WoodworkbyTanishas",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
